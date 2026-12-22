@@ -17,13 +17,20 @@ export interface TrailStep {
 }
 
 /** Fecha de las cifras, tal como se cita en el sitio */
-export const figuresDate = '27 de noviembre de 2026';
+export const figuresDate = '22 de diciembre de 2026';
 
 /**
- * episteme abrió su código en un repositorio nuevo: sus PR suman los del repositorio anterior (privado) y los del
- * público; sus commits son los del público, que conserva la historia.
+ * Las cifras de fabrik son del 27 de noviembre: el repositorio pasó a llamarse episteme-agentic con un historial
+ * nuevo (8 commits al 22 de diciembre) y su recuento anterior ya no se puede reproducir.
  */
-export const epistemePrs = { before: 124, public: 74 };
+export const fabrikFiguresDate = '27 de noviembre de 2026';
+
+/**
+ * episteme abrió su código en un repositorio nuevo (hoy `Bajmein/episteme-cli`): sus PR suman los del repositorio
+ * anterior (privado, `episteme-archive`) y los fusionados del público; sus commits son los de la rama principal del
+ * público, que conserva la historia. No cuenta los repositorios de los componentes, creados el 16 de diciembre.
+ */
+export const epistemePrs = { before: 124, public: 187 };
 
 export const trail: TrailStep[] = [
   {
@@ -39,7 +46,7 @@ export const trail: TrailStep[] = [
   {
     name: 'fabrik',
     period: 'Octubre de 2026 – actualidad',
-    text: 'Destiló esa disciplina sin servidor intermedio: cinco subagentes acotados y hooks en Claude Code que bloquean ediciones sin especificación.',
+    text: 'Destiló esa disciplina sin servidor intermedio: cinco subagentes acotados y hooks en Claude Code que bloquean ediciones sin especificación. Hoy se llama episteme-agentic y es un componente de episteme.',
     commits: 72,
     prs: 46,
     note: 'En uso diario',
@@ -48,8 +55,8 @@ export const trail: TrailStep[] = [
     slug: 'episteme',
     name: 'episteme',
     period: 'Octubre de 2026 – actualidad',
-    text: 'Resolvió lo que seguía faltando entre cambios: una memoria curada, con normas por archivo, que comparten Claude Code, Gemini y Copilot CLI desde notas Markdown locales.',
-    commits: 412,
+    text: 'Resolvió lo que seguía faltando entre cambios: una memoria curada, con normas por archivo, que comparten Claude Code, Gemini y Copilot CLI desde notas Markdown locales. Hoy es una CLI base con componentes opcionales.',
+    commits: 526,
     prs: epistemePrs.before + epistemePrs.public,
     href: '/episteme/',
     note: 'En uso diario',

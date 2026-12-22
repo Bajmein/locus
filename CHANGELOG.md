@@ -9,14 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- episteme al día con su v0.23.0: la comparten Claude Code, Gemini (con agy) y GitHub Copilot CLI. Cambian la
+- episteme al día con su ecosistema 0.43: una CLI base (`Bajmein/episteme-cli`, antes `Bajmein/episteme`) más
+  componentes opcionales (memoria, documentación, mensajes y agentic). Cambian la metadescripción, el tagline, la
+  ficha, la tarjeta, la portada («Ahora»), el CV, `llms.txt`, el diagrama, «La solución», «Cómo funciona», la sexta
+  capacidad, «Instalación» (`uv tool install git+https://github.com/Bajmein/episteme-cli@v0.43.2`, `episteme init`,
+  `episteme add memory`, con el aviso de que los repositorios de los componentes siguen privados y la versión
+  autónoma `episteme-memory==0.42.0` en PyPI) y «Estado del proyecto» (v0.43). Ya no se dice «código abierto» de lo
+  privado: solo la CLI es pública. fabrik aparece como «hoy episteme-agentic» en la línea de tiempo, el CV y pulse.
+- Enlaces a `measure_semantic.py` y a `docs/desarrollo.md#resultado-15-11-2026` fijados al tag `v0.42.0` de
+  `Bajmein/episteme-cli`, porque en `main` ya no existen. Las pruebas de la página de episteme piden el nuevo comando
+  de instalación y el aviso de repositorios privados, y el `codeRepository` de `episteme-cli`.
+- Cifras al 22 de diciembre de 2026: episteme con 526 commits y 311 pull requests (124 del repositorio anterior y 187
+  del público; sin los repositorios de los componentes); 868 commits y 407 pull requests entre las tres herramientas.
+  Las de fabrik (72 y 46) siguen siendo del 27 de noviembre: su repositorio pasó a llamarse episteme-agentic con un
+  historial nuevo y no se pueden recontar. PDF del CV regenerado.
+- (anterior) episteme al día con su v0.23.0: la comparten Claude Code, Gemini (con agy) y GitHub Copilot CLI. Cambian la
   metadescripción, el tagline, la tarjeta, el texto del riel, «La solución», las capacidades (cada memoria anota qué
   agente la guardó, las normas antes de editar son de Claude Code y cada plan aprobado queda copiado) e «Instalación»,
   que suma `/episteme:copilot`. La versión pasa a v0.23 en la página, la portada («Ahora») y el CV. La prueba de la
   página exige `/episteme:copilot` y ya no veta «Copilot» (sí «Codex»).
-- Cifras del trabajo con agentes al 27 de noviembre de 2026: episteme con 412 commits y 198 pull requests (124 del
-  repositorio anterior y 74 del público); 754 commits y 294 pull requests entre las tres herramientas. PDF del CV
-  regenerado.
 
 ### Fixed
 
