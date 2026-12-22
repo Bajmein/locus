@@ -39,14 +39,14 @@ export const projects: Project[] = [
     slug: 'episteme',
     title: 'episteme',
     description:
-      'episteme: una memoria de proyecto curada que comparten Claude Code, Gemini y Copilot CLI, servida por MCP desde notas Markdown locales.',
-    tagline: 'Una sola memoria de proyecto, curada, para todos tus agentes: lo que se decide con Claude Code lo saben Gemini y Copilot CLI en la sesión siguiente.',
-    status: 'En uso diario — v0.23 (noviembre de 2026). Linux, macOS y Windows. Código abierto con licencia MIT.',
+      'episteme: CLI y componentes opcionales de memoria, documentación y mensajes para agentes de código, sobre notas Markdown locales servidas por MCP.',
+    tagline: 'Una sola memoria de proyecto, curada, para todos tus agentes: lo que se decide con Claude Code lo saben Gemini y Copilot CLI en la sesión siguiente. Una CLI base y componentes que cada proyecto elige.',
+    status: 'En uso diario — v0.43 (diciembre de 2026). Linux, macOS y Windows. CLI base pública con licencia MIT; componentes en repositorios privados.',
     stack: ['Python', 'MCP', 'SQLite FTS5', 'Markdown'],
-    sourceUrl: 'https://github.com/Bajmein/episteme',
+    sourceUrl: 'https://github.com/Bajmein/episteme-cli',
     group: 'agentes',
     detected: 'mcp · memoria local',
-    badge: 'MIT · Código abierto',
+    badge: 'MIT · CLI pública',
     metrics: [
       { value: `${getStep('episteme').commits} commits`, label: 'Desarrollo activo desde oct. 2026' },
       { value: `${getStep('episteme').prs} PR`, label: 'Fusionados en la historia del proyecto' },
@@ -54,9 +54,9 @@ export const projects: Project[] = [
     ],
     period: 'Octubre de 2026 – actualidad',
     card: {
-      text: 'Una memoria de proyecto curada que comparten Claude Code, Gemini y Copilot CLI: decisiones, normas y estado del trabajo entre sesiones, en Markdown local.',
+      text: 'Una memoria de proyecto curada que comparten Claude Code, Gemini y Copilot CLI: decisiones, normas y estado del trabajo entre sesiones, en Markdown local, con componentes a elección.',
       stack: ['Python', 'MCP', 'SQLite FTS5'],
-      proof: `Código abierto · Claude Code, Gemini y Copilot · ${getStep('episteme').commits} commits`,
+      proof: `CLI pública (MIT) · Claude Code, Gemini y Copilot · ${getStep('episteme').commits} commits`,
     },
   },
   {

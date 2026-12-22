@@ -323,10 +323,10 @@ test('enlaces a vitrinas, al código de episteme y enlaces internos válidos', (
   for (const [file, repo] of Object.entries(showcases)) {
     assert.ok(read(file).includes(`https://github.com/Bajmein/${repo}`), `${file} no enlaza ${repo}`);
   }
-  // episteme es de código abierto: enlaza su repositorio en la ficha y lo declara en el JSON-LD
+  // la CLI de episteme es de código abierto: enlaza su repositorio en la ficha y lo declara en el JSON-LD
   const episteme = read('episteme/index.html');
   assert.ok(episteme.includes('class="repo mono'), 'episteme sin enlace a su repositorio en la ficha');
-  assert.ok(episteme.includes('"codeRepository":"https://github.com/Bajmein/episteme"'), 'episteme sin codeRepository');
+  assert.ok(episteme.includes('"codeRepository":"https://github.com/Bajmein/episteme-cli"'), 'episteme sin codeRepository');
   assert.ok(!episteme.includes('Código privado'), 'episteme dice que su código es privado');
 
   for (const file of htmlFiles()) {
@@ -462,8 +462,13 @@ test('episteme: medición de embeddings, instalación y sin afirmaciones vetadas
   assert.ok(html.includes('class="bars'), 'episteme: falta el gráfico de barras');
   assert.equal(count(bars, /<th scope="row"/g), 3, 'episteme: el gráfico tiene tres filas');
   assert.ok(html.includes('scripts/measure_semantic.py'), 'episteme: falta el enlace a measure_semantic.py');
-  assert.ok(html.includes('claude plugin marketplace add Bajmein/episteme'), 'episteme: falta el comando de instalación');
-  assert.ok(html.includes('/episteme:copilot'), 'episteme: falta la activación de Copilot CLI');
+  assert.ok(
+    html.includes('uv tool install git+https://github.com/Bajmein/episteme-cli@v0.43.2'),
+    'episteme: falta el comando de instalación',
+  );
+  assert.ok(html.includes('episteme add memory'), 'episteme: falta añadir el componente de memoria');
+  assert.ok(html.includes('siguen privados'), 'episteme: falta decir que los componentes siguen privados');
+  assert.ok(html.includes('episteme-memory==0.42.0'), 'episteme: falta la versión autónoma en PyPI');
   const caps = html.slice(html.indexOf('class="caps'), html.indexOf('</dl>', html.indexOf('class="caps')));
   assert.equal(count(caps, /<dt\b/g), 6, 'episteme: seis capacidades');
   for (const banned of ['no salen de la máquina', 'Codex', '<!--']) {

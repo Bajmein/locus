@@ -34,8 +34,8 @@ const capabilities = [
     text: 'Notas Markdown en tu equipo que se abren con Obsidian; el índice SQLite es una caché que se reconstruye sola. episteme no usa servicios en la nube.',
   },
   {
-    title: 'Código abierto',
-    text: 'Licencia MIT: el código y la documentación están en GitHub.',
+    title: 'Componentes a elección',
+    text: 'La CLI base no trae módulos: cada proyecto elige memoria, documentación, mensajes entre agentes o skills de desarrollo, y cada uno llega como plugin de Claude Code; memoria, documentación y mensajes traen además su servidor MCP.',
   },
 ];
 
@@ -46,7 +46,7 @@ const embeddings = [
 ];
 
 const stack = [
-  ['Servidor', 'Python 3.14+, MCP SDK'],
+  ['CLI y servidores', 'Python 3.14+, MCP SDK'],
   ['Búsqueda', 'SQLite FTS5'],
   ['Almacenamiento', 'Markdown compatible con Obsidian'],
   ['Tooling', 'uv, ruff, pytest'],
@@ -79,6 +79,11 @@ const step = getStep('episteme');
     saben los otros en la sesión siguiente. Las notas son archivos del usuario: se abren con
     Obsidian o con cualquier editor, y episteme no usa servicios en la nube.
   </p>
+  <p>
+    Desde la versión 0.43, episteme es una CLI base más componentes opcionales: memoria, documentación de terceros,
+    mensajes entre agentes y skills de desarrollo (<code>episteme-agentic</code>, antes fabrik). Cada proyecto instala
+    solo los que necesita.
+  </p>
 
   <h2>Cómo funciona</h2>
   <EpistemeDiagram />
@@ -88,8 +93,9 @@ const step = getStep('episteme');
       momentos definidos de la sesión.
     </li>
     <li>
-      episteme se ejecuta en la máquina del usuario y es la única puerta al vault: valida lo que se guarda y
-      mantiene un índice para buscar rápido.
+      Memoria, documentación y mensajes se ejecutan en la máquina del usuario, cada uno como un servidor MCP, y son la
+      única puerta del agente al vault: validan lo que se guarda. Memoria y documentación mantienen además un índice
+      para buscar rápido.
     </li>
     <li>El vault es una carpeta de notas Markdown que el usuario puede leer y editar.</li>
   </ol>
@@ -185,26 +191,31 @@ const step = getStep('episteme');
     Solo 3 consultas ganaron un resultado nuevo que de verdad respondía; el resto no ganó nada o sumó resultados sin
     relación. A cambio, cada consulta tardaba 1,47 s en CPU, vectorizar el vault tomaba 10 minutos y episteme pasaba a
     depender de Ollama. El método está en
-    <a href="https://github.com/Bajmein/episteme/blob/main/scripts/measure_semantic.py">measure_semantic.py</a> y las
-    cifras, en la
-    <a href="https://github.com/Bajmein/episteme/blob/main/docs/desarrollo.md#resultado-15-11-2026"
+    <a href="https://github.com/Bajmein/episteme-cli/blob/v0.42.0/scripts/measure_semantic.py">measure_semantic.py</a>
+    y las cifras, en la
+    <a href="https://github.com/Bajmein/episteme-cli/blob/v0.42.0/docs/desarrollo.md#resultado-15-11-2026"
       >documentación del repositorio</a
-    >.
+    >, ambos fijados a la versión 0.42.0, la anterior a la división en componentes.
   </p>
 
   <h2>Instalación</h2>
   <p>
-    Requiere uv y git, y funciona en Linux, macOS y Windows. El plugin se instala una vez por máquina, desde el
-    marketplace del repositorio:
+    Requiere uv y Git, y funciona en Linux, macOS y Windows. Primero se instala la CLI, una vez por máquina; después,
+    en cada proyecto, <code>episteme init</code> lo enlaza al vault (uno por máquina; lo crea la primera vez) y se
+    añade el componente que haga falta (<code>memory</code>, <code>docs</code>, <code>messages</code> o
+    <code>agentic</code>):
   </p>
-  <pre><code>claude plugin marketplace add Bajmein/episteme
-claude plugin install episteme@episteme</code></pre>
+  <pre><code>uv tool install git+https://github.com/Bajmein/episteme-cli@v0.43.2
+episteme init
+episteme add memory</code></pre>
   <p>
-    Después, en cada proyecto, <code>/episteme:setup</code> registra el servidor, configura los hooks y los permisos
-    y añade la regla al CLAUDE.md; antes de escribir, muestra los cambios para que los apruebes. También se puede
-    registrar a mano con <code>claude mcp add</code>, fijado a una versión. Con Gemini, <code>/episteme:agy</code>
-    activa agy en el proyecto, y <code>/episteme:copilot</code> hace lo mismo con GitHub Copilot CLI: los dos conectan
-    el servidor y dejan los hooks de bienvenida y de contexto por mensaje.
+    <code>add</code> registra el servidor MCP y los hooks en Claude Code, agy y Copilot CLI, e instala el plugin del
+    componente; <code>episteme update</code> sube la CLI y los módulos y resincroniza los proyectos (los plugins de Claude Code ya instalados, todavía no).
+  </p>
+  <p>
+    <strong>Hoy no se puede completar sin acceso.</strong> La CLI es pública, pero los repositorios de los componentes
+    siguen privados: <code>episteme add memory</code> pide credenciales de Git con acceso y un visitante no las tiene.
+    La versión anterior, autónoma, sigue en PyPI (<code>episteme-memory==0.42.0</code>).
   </p>
 
   <h2>Stack</h2>
@@ -228,9 +239,10 @@ claude plugin install episteme@episteme</code></pre>
 
   <h2>Estado del proyecto</h2>
   <p>
-    <strong>En uso diario — v0.23.</strong> Entre octubre y noviembre de 2026 sumó {step.commits} commits y
+    <strong>En uso diario — v0.43.</strong> Entre octubre y diciembre de 2026 sumó {step.commits} commits y
     {step.prs} pull requests fusionados: {epistemePrs.before} antes de abrir el código y {epistemePrs.public} en el
-    repositorio público (cifras de GitHub al {figuresDate}). Es también la memoria de este sitio: las decisiones de su
+    repositorio público (cifras de GitHub al {figuresDate}; no incluyen los repositorios de los componentes, creados en
+    diciembre). La CLI es de código abierto con licencia MIT; los componentes, de momento, son privados. Es también la memoria de este sitio: las decisiones de su
     diseño y de su contenido están guardadas en el vault.
   </p>
 </Project>

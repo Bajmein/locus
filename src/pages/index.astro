@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
-import { trail, totalCommits, totalPrs, figuresDate } from '../data/trail';
+import { trail, totalCommits, totalPrs, figuresDate, fabrikFiguresDate } from '../data/trail';
 import Icon from '../components/Icon.astro';
 import ProjectIcon from '../components/ProjectIcon.astro';
 import { getImage } from 'astro:assets';
@@ -13,11 +13,11 @@ const epistemeThumb = await getImage({ src: grafoPoster, format: 'webp', width: 
 const now = [
   {
     label: 'En foco',
-    text: 'episteme (v0.23, MIT): servidor MCP de memoria y documentación persistente sobre Markdown y SQLite FTS5, en uso diario.',
+    text: 'episteme (v0.43, CLI base MIT): memoria y documentación persistentes y mensajes entre agentes, en componentes opcionales servidos por MCP sobre Markdown y SQLite FTS5, en uso diario.',
   },
   {
     label: 'En uso',
-    text: 'fabrik: orquestación guiada por especificaciones con subagentes acotados y verificación por comandos en Claude Code.',
+    text: 'episteme-agentic (antes fabrik): skills y subagentes acotados para trabajar por especificaciones y verificar por comandos en Claude Code.',
   },
 ];
 
@@ -238,7 +238,7 @@ const kind = { agentes: 'Agentes de IA', vision: 'Visión por computador' } as c
       </div>
       <p class="muted">
         Sistemas que diseñé de principio a fin. Cada página expone el problema, las decisiones de arquitectura y el
-        estado del proyecto. El código de episteme es abierto; los otros tres tienen un repositorio vitrina público.
+        estado del proyecto. La CLI base de episteme es de código abierto; los otros tres tienen un repositorio vitrina público.
       </p>
     </div>
     <ol class="projects">
@@ -319,7 +319,9 @@ const kind = { agentes: 'Agentes de IA', vision: 'Visión por computador' } as c
         }
       </ol>
     </div>
-    <p class="label source">Cifras de GitHub al {figuresDate}.</p>
+    <p class="label source">
+      Cifras de GitHub al {figuresDate} (las de fabrik, al {fabrikFiguresDate}, antes de llamarse episteme-agentic).
+    </p>
     <h3 class="method-title">Método</h3>
     <ul class="method">
       {
