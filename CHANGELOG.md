@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   del público; sin los repositorios de los componentes); 868 commits y 407 pull requests entre las tres herramientas.
   Las de fabrik (72 y 46) siguen siendo del 27 de noviembre: su repositorio pasó a llamarse episteme-agentic con un
   historial nuevo y no se pueden recontar. PDF del CV regenerado.
-- (anterior) episteme al día con su v0.23.0: la comparten Claude Code, Gemini (con agy) y GitHub Copilot CLI. Cambian la
+- episteme al día con su v0.23.0: la comparten Claude Code, Gemini (con agy) y GitHub Copilot CLI. Cambian la
   metadescripción, el tagline, la tarjeta, el texto del riel, «La solución», las capacidades (cada memoria anota qué
   agente la guardó, las normas antes de editar son de Claude Code y cada plan aprobado queda copiado) e «Instalación»,
   que suma `/episteme:copilot`. La versión pasa a v0.23 en la página, la portada («Ahora») y el CV. La prueba de la

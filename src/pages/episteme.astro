@@ -200,8 +200,9 @@ const step = getStep('episteme');
   <h2>Instalación</h2>
   <p>
     Requiere uv y Git, y funciona en Linux, macOS y Windows. Primero se instala la CLI, una vez por máquina; después,
-    en cada proyecto, se crea el vault y se elige un componente (<code>memory</code>, <code>docs</code>,
-    <code>messages</code> o <code>agentic</code>):
+    en cada proyecto, <code>episteme init</code> lo enlaza al vault (uno por máquina; lo crea la primera vez) y se
+    añade el componente que haga falta (<code>memory</code>, <code>docs</code>, <code>messages</code> o
+    <code>agentic</code>):
   </p>
   <pre><code>uv tool install git+https://github.com/Bajmein/episteme-cli@v0.43.2
 episteme init
