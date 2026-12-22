@@ -2,7 +2,7 @@
 import Diagram from '../Diagram.astro';
 import Node from './Node.astro';
 
-// Ancha: agente → episteme (un servidor por componente) → (vault, índice) ← Obsidian
+// Ancha: agente → episteme (un servidor por módulo) → (vault, índice) ← Obsidian
 const wide = [
   { x: 6, y: 60, w: 120, name: 'Agente y hooks', sub: 'cliente MCP' },
   { x: 166, y: 60, w: 112, name: 'episteme', sub: 'servidores MCP', focal: true },
@@ -24,7 +24,7 @@ const narrow = [
 <Diagram
   id="episteme"
   title="Cómo funciona episteme"
-  desc="El agente y sus hooks llaman por MCP a los servidores de episteme, uno por componente instalado; estos escriben en el vault Markdown y mantienen un índice de búsqueda; Obsidian abre el mismo vault."
+  desc="El agente y sus hooks llaman por MCP a los servidores de episteme (memoria, documentación y mensajes); estos escriben en el vault Markdown y los de memoria y documentación mantienen un índice de búsqueda; Obsidian abre el mismo vault."
   wide={{ width: 640, height: 176 }}
   narrow={{ width: 280, height: 376 }}
 >

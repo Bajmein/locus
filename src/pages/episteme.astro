@@ -35,7 +35,7 @@ const capabilities = [
   },
   {
     title: 'Componentes a elección',
-    text: 'La CLI base no trae módulos: cada proyecto elige memoria, documentación, mensajes entre agentes o skills de desarrollo, y cada componente trae su servidor MCP o su plugin.',
+    text: 'La CLI base no trae módulos: cada proyecto elige memoria, documentación, mensajes entre agentes o skills de desarrollo, y cada uno llega como plugin de Claude Code; memoria, documentación y mensajes traen además su servidor MCP.',
   },
 ];
 
@@ -93,8 +93,9 @@ const step = getStep('episteme');
       momentos definidos de la sesión.
     </li>
     <li>
-      Cada componente instalado se ejecuta en la máquina del usuario como un servidor MCP y, con la CLI, es la única
-      puerta al vault: valida lo que se guarda y mantiene un índice para buscar rápido.
+      Memoria, documentación y mensajes se ejecutan en la máquina del usuario, cada uno como un servidor MCP, y son la
+      única puerta del agente al vault: validan lo que se guarda. Memoria y documentación mantienen además un índice
+      para buscar rápido.
     </li>
     <li>El vault es una carpeta de notas Markdown que el usuario puede leer y editar.</li>
   </ol>
@@ -209,7 +210,7 @@ episteme init
 episteme add memory</code></pre>
   <p>
     <code>add</code> registra el servidor MCP y los hooks en Claude Code, agy y Copilot CLI, e instala el plugin del
-    componente; <code>episteme update</code> pone todo al día.
+    componente; <code>episteme update</code> sube la CLI y los módulos y resincroniza los proyectos (los plugins de Claude Code ya instalados, todavía no).
   </p>
   <p>
     <strong>Hoy no se puede completar sin acceso.</strong> La CLI es pública, pero los repositorios de los componentes
