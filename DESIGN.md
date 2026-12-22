@@ -97,7 +97,7 @@ Escala: 13 · 14 · 15,5 · 17 · 20–24 (lead) · 28–44 (tarjetas) · 32–5
   PR fusionados; en cada tarjeta de proyecto, una línea en el tono del proyecto. En el hero, `.facts`
   presenta la disponibilidad en pastillas sutiles.
 - **Tarjeta de proyecto**: superficie sólida con resplandor radial tenue (9 %) de su tono en la esquina
-  inferior derecha (excepción aprobada a la regla de gradientes) y borde superior atenuado, insignia `MIT · Código abierto` y vista previa
+  inferior derecha (excepción aprobada a la regla de gradientes) y borde superior atenuado, insignia `MIT · CLI pública` y vista previa
   desvanecida del grafo en `episteme`, marca de agua del ícono en el resto, pie en una sola fila
   (`chips` a la izquierda y «Ver proyecto →» a la derecha), filo superior que crece y elevación de 3 px.
   Mosaico 7/5 para agentes y 6/6 para visión.

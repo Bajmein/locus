@@ -28,7 +28,7 @@ export const fabrikFiguresDate = '27 de noviembre de 2026';
 /**
  * episteme abrió su código en un repositorio nuevo (hoy `Bajmein/episteme-cli`): sus PR suman los del repositorio
  * anterior (privado, `episteme-archive`) y los fusionados del público; sus commits son los de la rama principal del
- * público, que conserva la historia. No cuenta los repositorios de los componentes, creados el 16 de diciembre.
+ * público, que conserva la historia. No cuenta los repositorios de los componentes, creados en diciembre.
  */
 export const epistemePrs = { before: 124, public: 187 };
 
